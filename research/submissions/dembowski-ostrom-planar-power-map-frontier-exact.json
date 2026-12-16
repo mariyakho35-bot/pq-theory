@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Dembowski-Ostrom planar power map x^(p^k+1) differential frontier exact: planar iff m/gcd odd, kernel 1 or p^gcd, image exact",
+  "claim": "Summit T2 (differential cryptanalysis frontier), Dembowski-Ostrom planar power map family: F a finite field of odd characteristic p with |F| = p^m, m >= 1, f(x) = x^(p^k+1) for any k >= 0, zero extra hypotheses, d = gcd(k,m). Proved as one conjunction with zero candidate-owned definitions: (1) every derivative fiber {x : f(x+a) - f(x) = b} with a != 0 has exactly 0 or K elements, where K = 1 if m/d is odd and K = p^d if m/d is even; (2) f is planar (every nonzero derivative is a bijection, differential uniformity 1) iff m/d is odd; (3) the derivative image at every a != 0 has exactly p^m elements for odd m/d and exactly p^(m-d) for even m/d; (4) every nonzero fiber of f itself has exactly 0 or gcd(p^k+1, p^m-1) elements, and f is never a permutation. The parity of m/d is the single governing parameter, including the boundary k = 0 (f = x^2, always planar).",
+  "novelty": "No planar, Dembowski-Ostrom, or perfect-nonlinear power-map classification exists on this track: the bricks index (478 bricks) has no match for planar / Dembowski / perfect nonlinear / power map / APN queries, the research-branch submission slugs (480) contain no planar, power-map, APN, Kasami, Welch or Niho result, and open+closed PR titles contain no Dembowski-Ostrom or perfect-nonlinear result. The nearest differential-frontier work is the characteristic-2 Gold power map x^(2^i+1) now in judging (PR #1832) and the inverse power map reserve; both live in characteristic 2, where derivative fibers are even and planarity is impossible. This submission gives the complete exact frontier for the odd-characteristic planar family: the planar threshold m/gcd(k,m) odd, the exact kernel size 1 or p^gcd in both parities, exact derivative image size, and the exact fiber census of f itself with the never-a-permutation boundary, over every odd-characteristic finite field with no parity hypothesis assumed in advance.",
+  "prior_art": [
+    {
+      "reference": "pq-theory Gold power map differential frontier exact (PR #1832, in judging): fibers 0 or 2^gcd(i,m), APN iff gcd(i,m)=1, permutation iff m/gcd(i,m) odd",
+      "relationship": "The characteristic-2 Gold family x^(2^i+1), whose derivative fibers are even and whose best uniformity is APN (2). The Dembowski-Ostrom family x^(p^k+1) in odd characteristic is a different function in a different characteristic: its derivative can be a bijection (uniformity 1, planar), the governing parameter is the parity of m/gcd(k,m) rather than coprimality, the non-planar kernel is p^gcd rather than 2^gcd, and f itself is never a permutation because the exponent is even, opposite to the Gold permutation criterion."
+    },
+    {
+      "reference": "pq-theory Keccak chi row differential uniformity (PR #14, open PR #1708), Ascon S-box exact frontier (open PR #1512), Xoodoo chi APN frontier (open PR #1642), planar RS(q,2) centre slope-flat frontier (open PR #1835)",
+      "relationship": "Fixed S-box layers of specific permutations, and a Reed-Solomon centre result whose 'planar' is geometric, not differential. Here the map is the parameterized planar power family over every F_{p^m} with p odd, and the uniformity, planar threshold, kernel, image size and fiber census are all exact functions of the parity of m/gcd(k,m)."
+    },
+    {
+      "reference": "Classical finite-field theory: Dembowski-Ostrom planar monomials x^(p^k+1) over F_{p^m}, p odd, planar iff m/gcd(k,m) is odd (Dembowski-Ostrom 1968; standard in the planar-function literature)",
+      "relationship": "The planar criterion is classical; this submission claims formalization, not mathematical priority. It packages the criterion with the exact non-planar kernel size, exact derivative image size in both parities, the exact gcd fiber census of f, the attained fiber over 1, and the never-a-permutation boundary, in one assumption-free conjunction including k = 0."
+    }
+  ],
+  "research_direction": "Summit T2 differential frontier: exact planarity threshold, kernel and image census for Dembowski-Ostrom planar power S-boxes in odd characteristic.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Planar_function",
+        "title": "Planar function",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Surveys planar (perfect nonlinear) functions including the Dembowski-Ostrom monomials x^(p^k+1) and their planarity criterion, which this artifact formalizes with the full kernel, image and fiber census.",
+        "priority_evidence": "The Dembowski-Ostrom planar monomial criterion is classical (1968) and standard in the planar-function literature summarized at this reference; this submission claims formalization, not mathematical priority."
+      }
+    ],
+    "discovery_basis": "Collision search 2026-12-16: bricks index pq-theory 478 bricks, queries planar / Dembowski / perfect nonlinear / power map / APN / Kasami / Welch / Niho / differential uniformity: 0 matches. Research-branch tree: 480 submission slugs, planar 0, dembowski 0, power-map 0, apn 0, kasami 0, welch 0, niho 0; differential slugs are Keccak chi spectra. GitHub PR title search repo MuncleUscles/pq-theory: Dembowski 0, perfect nonlinear 0, Kasami 0; planar only the RS centre PR #1835/#1587; power map only Gold PR #1832 and RS pullback PR #787; APN only Xoodoo PR #1642 and Gold PR #1832. Kasami/Welch/Niho APN families were evaluated and set aside as substantially harder; the planar family is the remaining exact differential-frontier power family with an elementary linearized derivative."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dembowski-ostrom-planar-power-map-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/dembowski-ostrom-planar-power-map-frontier-exact.json --lean. Locally verified with Lean 4.36.0 lean --trust=0 against Mathlib fc4f59e: exit 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Dembowski-Ostrom planar power-map family after ledger/bricks/PR-title collision search (Gold and inverse characteristic-2 families already in judging/reserve, Kasami/Welch/Niho evaluated as harder), identified parity of m/gcd(k,m) as the single governing parameter for planarity/kernel/image, and wrote and locally verified the complete Lean proof (linearized derivative, cyclic-unit fiber counting, range-versus-kernel existence criterion via the geometric-sum parity) with AI assistance."
+  },
+  "limitations": "This classifies the differential frontier of the Dembowski-Ostrom monomial x^(p^k+1) over odd-characteristic finite fields; it does not compute Walsh spectra or nonlinearity, boomerang uniformity, or the corresponding criteria for Kasami/Welch/Niho APN power maps in characteristic 2, and it does not address Coulter-Matthews or other non-monomial planar functions. It advances Summit T2 by giving the planar power family its exact planarity/kernel/image/fiber frontier; the T2 summit statements on Keccak differential trails themselves remain open."
+}
