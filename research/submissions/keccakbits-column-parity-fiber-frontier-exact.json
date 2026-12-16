@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: KeccakBits column parity exact fiber frontier: xor-linear, surjective, every fiber 2^1280, zero iff fifth-bit law, theta parity law",
+  "claim": "Summit T2 (Keccak differential-trail infrastructure), pinned EthLib KeccakBits column-parity map column (EthLib.Cryptography.Models.KeccakBits.column, FIPS 202 Algorithm 1 step 1) and theta: zero extra hypotheses, one exact conjunction: (1) column is xor-linear in the state; (2) the column-parity map State -> (Fin 5 -> Fin 64 -> Bool) is surjective; (3) every fiber has exactly 2^1280 states; (4) column a vanishes everywhere iff the fifth bit a x 4 z equals the xor of the first four bits a x 0 z, a x 1 z, a x 2 z, a x 3 z at every x, z; (5) column parity after theta is exactly column (theta a) x z = column a x z xor column a (xy (x+4)) z xor column a (xy (x+1)) (zcoord (z+63)). The 320 parity bits are independent coordinates on the 1600-bit state with uniform 2^1280 fibers, and theta acts on parities by the exact three-term law.",
+  "novelty": "No column-parity fiber classification exists on this track: the bricks index (480 bricks) has no KeccakBits column result (column query matches are Reed-Solomon locator and theta-kernel bricks), the research-branch submission slugs contain no column-parity result, and open+closed PR titles contain no KeccakBits column result. The nearest credited work is the theta-kernel classification (PR #381, all column parities equal, 2^1281 states) and the theta-fixed dichotomy (PR #1196), which classify states killed or fixed by theta itself. This submission classifies the parity map column itself, the linear map whose kernel and image govern every theta trail-weight argument: xor-linearity, surjectivity onto all 320-bit parity patterns, the exact uniform fiber census 2^1280, the fifth-bit determination law for the zero fiber, and the exact three-term action of theta on column parities, with no hypotheses.",
+  "prior_art": [
+    {
+      "reference": "Summit T2 exact Keccak theta-kernel classification (PR #381, credited): all column parities equal, 2^1281 states, 3200 weight-2 minimizers",
+      "relationship": "That classifies ker(theta) via column parities. This submission classifies the column-parity map itself: it is surjective with every fiber exactly 2^1280 (so each parity pattern, not only the theta-kernel patterns, has the same exact preimage count), its zero fiber is the fifth-bit determination law, and theta's induced action on parities is the exact three-term xor law. Different pinned function (column, not theta) and different census."
+    },
+    {
+      "reference": "Summit T2 Keccak theta-fixed dichotomy (PR #1196, credited) and theta-adjoint weight law (brick pr-1777)",
+      "relationship": "Those price theta-fixed states and linear masks through the theta adjoint. Here the object is the parity coordinate map column: linearity, surjectivity, uniform fibers and the parity-after-theta law are the coordinate facts those weight arguments consume, stated and proved for the pinned EthLib KeccakBits definitions with no slice or mask restriction."
+    },
+    {
+      "reference": "FIPS 202 Algorithm 1: theta column parity C[x,z] and D[x,z] = C[x-1,z] xor C[x+1,z-1]",
+      "relationship": "The parity definition and D formula are standard; this submission claims formalization, not mathematical priority. It packages the exact fiber census 2^1280 for every parity pattern, surjectivity, the zero-fiber fifth-bit law and the parity-after-theta three-term law for the pinned EthLib model in one assumption-free conjunction."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential infrastructure: exact fiber census of the pinned column-parity map and theta's exact action on parities.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Sections 3.1-3.4 define the Keccak state and theta step; Algorithm 1 step 1 defines the column parity formalized here as pinned EthLib KeccakBits.column, and step 2 the D xor whose parity law this artifact proves exactly.",
+        "priority_evidence": "Column parity and the theta D formula are standard FIPS 202 definitions; this submission claims formalization of the exact fiber frontier for the pinned model, not mathematical priority."
+      }
+    ],
+    "discovery_basis": "Collision search 2026-12-16: bricks index pq-theory 480 bricks, queries column/parity/theta match only theta-kernel, theta-fixed, theta-adjoint and RS locator bricks, no column-parity fiber result; research-branch tree at ba46334d: 482 submission slugs, no column-parity slug; GitHub PR title search repo MuncleUscles/pq-theory: KeccakBits column 0, column parity exact only theta-kernel/theta-fixed/theta-adjoint neighbours. Same-function gate: no credited or open result about KeccakBits.column as a map; theta/pi/rho/lambda/iota/rc/padding/squeeze/absorb neighbours are occupied and were avoided, as were Gold/inverse/Dembowski power-map families and credited commutative-ring-rs. CompPoly imports were evaluated and rejected: Policy v7 FULL-LEAN excludes CompPoly.* imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccakbits-column-parity-fiber-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccakbits-column-parity-fiber-frontier-exact.json --lean. Locally verified with Lean 4.36.0 lean --trust=0 against pinned EthLib KeccakBits and Mathlib fc4f59e: exit 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the pinned EthLib KeccakBits column-parity map after ledger/bricks/PR-title/same-function collision search (theta/pi/rho/lambda/iota/rc/padding/squeeze/absorb occupied, CompPoly excluded by Policy v7 imports), identified the uniform 2^1280 fiber census and theta parity law as the exact frontier, and wrote and locally verified the complete Lean proof (xor-linearity, section surjectivity, product decomposition State = parity x zero-fiber, xor-translation fiber bijection, fifth-bit law) with AI assistance."
+  },
+  "limitations": "This classifies the column-parity map and theta's action on parities for the pinned KeccakBits model; it does not bound differential trail weights, does not classify ker(theta) or theta-fixed states (already credited), and does not address chi, rho, pi or iota. It advances Summit T2 by giving the parity coordinates consumed by theta trail arguments their exact fiber census; the T2 trail-weight summit statements remain open."
+}
