@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib relHammingBall exact radius frontier: integer budget, empty/singleton/full census, k/n quantisation, sharp step at 1/2",
+  "claim": "For the pinned ArkLib relative Hamming ball Code.relHammingBall and relative distance Code.relHammingDist at ArkLib@08dd9464, over any finite nonempty coordinate type, decidable alphabet and centre y, with no further hypotheses at real radius r: membership is exactly the integer disagreement budget hammingDist y x <= r * n; the ball is empty at every negative radius, the singleton {y} at radius 0, and the whole space at every radius r >= 1; it is monotone in r; at nonnegative r it is quantised, equalling the ball at grid radius floor(r*n)/n and the integer ball of radius floor(r*n); and the step is sharp, since in the binary length-2 space the word at distance one from zero enters exactly at radius 1/2.",
+  "novelty": "Code.relHammingBall is the relative-radius ball in the pinned ArkLib stack (ArkLib@08dd9464), the geometric object behind relative distance to a code and relative unique decoding. Upstream states the membership unfolding and distance comparisons, but does not classify the ball as a function of the real radius, whose definition divides an integer distance by the block length. This result closes that frontier exactly: the integer-budget membership criterion, the negative/zero/saturating census, monotonicity, quantisation to the floor(r*n)/n grid, and a sharp binary example whose entry threshold is exactly 1/2.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/RelativeDistance.lean (Code.relHammingDist, Code.relHammingBall, mem_relHammingBall_iff, relHammingDist_coe, Code.relDistFromCode)",
+      "relationship": "Pinned definitions under study. Upstream states membership unfolding and relative/absolute distance comparisons; it does not state the empty/singleton/full census, quantisation of the ball in the real radius, or any sharp entry threshold. This result adds exactly that frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited ledger (research branch, 571 submission slugs)",
+      "relationship": "No credited slug contains hamming-ball, relhamming or relative-hamming, and no open or merged PR mentions relHammingBall or relHammingDist. Nearest radius-frontier results concern list-size and joint-agreement predicates, not the relative Hamming ball itself."
+    },
+    {
+      "reference": "Guruswami-Rudra-Sudan relative Hamming distance and balls, as formalized in ArkLib RelativeDistance",
+      "relationship": "Source of the relative-distance geometry. The exact radius frontier of the ball (truncation, quantisation grid, sharp thresholds) is not classified there."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib relative Hamming ball exact radius frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-19: GitHub PR search in MuncleUscles/pq-theory returned 0 open and 0 merged PRs mentioning relHammingBall or relHammingDist; among 571 research submission slugs none contains hamming-ball or relative-hamming; bricks live index (564 bricks) symbol search relHammingBall 0, relHammingDist 0. Read the pinned ArkLib RelativeDistance definitions, whose ball radius frontier is unclassified upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-rel-hamming-ball-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-rel-hamming-ball-frontier-exact.json --lean. Locally verified with Lean 4.36.0 --trust=0 against ArkLib@08dd9464: compiles clean and the axiom check shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the pinned ArkLib Code.relHammingBall as a heterologous family after four-gate collision checks, stated its exact radius frontier over the pinned definitions with zero self-defined helpers in the statement, and proved it in Lean 4.36.0 including the sharp binary threshold example."
+  },
+  "limitations": "The result classifies the relative ball as a function of radius for a generic centre only; it does not compute ball cardinality, packing/covering bounds, or decoding guarantees for a specific code."
+}
