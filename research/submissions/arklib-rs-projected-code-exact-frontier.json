@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib projected Reed-Solomon code exact frontier: restricted-domain equality, dimension, top and bottom thresholds",
+  "claim": "For the pinned ArkLib projected Reed-Solomon code LinearCode.projectedCodeSubmod (ReedSolomon.code alpha deg) T at ArkLib@08dd9464, with no extra hypotheses over any field, index type, evaluation domain alpha, degree deg and coordinate set T: the projection is exactly the Reed-Solomon code of the same degree bound on the restricted domain; its dimension is exactly min deg |T|; it is the whole ambient space iff |T| <= deg; and it is the zero code iff deg = 0 or T is empty.",
+  "novelty": "LinearCode.projectedCodeSubmod of a Reed-Solomon code is the punctured code that the pinned ArkLib correlated-agreement and MCA layers consume at ArkLib@08dd9464: every agreement-set argument projects the code to a coordinate set T. Upstream characterizes membership of a projected word by an interpolating polynomial and computes the dimension of the unprojected code, but does not identify the projected submodule itself, its dimension, or when puncturing saturates to the whole space or collapses to zero. This result closes that frontier exactly, hypothesis-free including the empty coordinate set and degree zero.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/LinearCode.lean (LinearCode.projectedCodeSubmod, projectedWord, mem_projectedCodeSubmod_iff) and ReedSolomon.lean (ReedSolomon.code, dim_eq_min_deg_card)",
+      "relationship": "Pinned definitions under study. Upstream gives the projection as a submodule map and the dimension of the unprojected RS code; it does not state that the projection is the RS code on the restricted domain, nor its dimension or top/bottom thresholds. This result adds exactly that frontier."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/FullAgreement.lean (projectedWord_mem_code_iff_exists_polynomial)",
+      "relationship": "Nearest upstream neighbour: membership of one projected word via an interpolating polynomial. It does not identify the projected submodule as a code, compute its dimension, or classify saturation and collapse."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited ledger (602 research submission slugs), bricks index (3685 bricks) and PR search 2026-12-20",
+      "relationship": "No credited slug contains projected; bricks symbol search projectedCodeSubmod 0; the only PR mentioning projectedCodeSubmod is closed unmerged #2290, an mcaError frontier, not the projected RS code. No open PR mentions it."
+    },
+    {
+      "reference": "BCGM25 Definition 3.7 projected code, as formalized in ArkLib LinearCode.projectedCodeSubmod",
+      "relationship": "Source of the projection notion. The exact identification of the projected Reed-Solomon code with the restricted-domain code and its dimension/top/bottom frontier is not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib projected Reed-Solomon code exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-20: GitHub PR search in MuncleUscles/pq-theory returned 1 PR mentioning projectedCodeSubmod, closed unmerged #2290 (mcaError frontier, distinguished in prior_art), 0 open; among 602 research submission slugs none contains projected; bricks live index (3685 bricks) symbol search projectedCodeSubmod 0; fork branch absent 404 before push. Read the pinned ArkLib projectedCodeSubmod and ReedSolomon.code definitions, whose projected-code identification is unclassified upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-rs-projected-code-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-rs-projected-code-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 against ArkLib@08dd9464: compiles clean and the axiom check shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the pinned ArkLib projected Reed-Solomon code as a heterologous family after four-gate collision checks, stated its exact frontier over the pinned definitions with zero self-defined helpers in the statement, and proved it in Lean 4.36.0 including the saturation and collapse thresholds."
+  },
+  "limitations": "The result identifies the projected code and its dimension and top/bottom thresholds only; it does not prove any correlated-agreement, MCA or list-decoding bound that consumes projections."
+}
