@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib minSeedCard exact frontier: zero, threshold and attainment criteria for seed-set sizes",
+  "claim": "For the pinned ArkLib minimum seed-set cardinality PolynomialGenerator.minSeedCard at ArkLib@08dd9464, with no extra hypotheses over any seed dimension and family of finite seed sets: it is zero iff some seed set is empty; it is at most m iff either there are no seed coordinates and 1 <= m, or some seed set has at most m elements; m is at most it iff m <= 1 when there are no seed coordinates and m is at most every seed-set cardinality; and when seed coordinates exist the minimum is attained at some coordinate, while with no seed coordinates it is exactly 1.",
+  "novelty": "PolynomialGenerator.minSeedCard is the smallest evaluation-set size in the pinned ArkLib proximity-generator layer at ArkLib@08dd9464, the quantity in the denominator of the polynomial-generator zero-evading Schwartz-Zippel error bound. Upstream proves positivity under nonempty seed sets and that it is at most each seed-set cardinality, but does not classify when it is zero, give either threshold criterion, or state attainment and the empty-dimension value. This result closes that frontier exactly, hypothesis-free.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean (PolynomialGenerator.minSeedCard, minSeedCard_pos, minSeedCard_le, poly_gen_is_zero_evading)",
+      "relationship": "Pinned definition under study. Upstream gives positivity under nonempty seed sets and the upper bound by each seed-set cardinality; it does not state the zero criterion, the two threshold criteria, attainment, or the empty-dimension value. This result adds exactly that frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited ledger (708 research submission slugs), bricks index (4010 bricks) and PR search 2026-12-21",
+      "relationship": "Bricks symbol search minSeedCard 0; PR search minSeedCard returned 0 open and 0 closed PRs; no credited slug contains min-seed or seed-card; semantic seed-cardinality hits concern MCA transfer thresholds, not this minimum."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib minSeedCard exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-21: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs mentioning minSeedCard; among 708 research submission slugs none contains min-seed or seed-card; bricks live index (4010 bricks) symbol search minSeedCard 0. Read the pinned ArkLib minSeedCard definition, whose zero/threshold/attainment behaviour is unclassified upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-min-seed-card-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-min-seed-card-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 against ArkLib@08dd9464: compiles clean and the axiom check shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the pinned ArkLib minimum seed-set cardinality as a heterologous family after four-gate collision checks, stated its exact frontier over the pinned definition with zero self-defined helpers in the statement, and proved it in Lean 4.36.0 including the empty-dimension endpoint."
+  },
+  "limitations": "The result characterizes the minimum seed-set cardinality only; it does not prove any zero-evading or mutual correlated agreement error bound that consumes it as a denominator."
+}
