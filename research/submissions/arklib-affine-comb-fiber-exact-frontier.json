@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib affineComb exact fiber frontier: seed collisions, injectivity iff independent directions, range",
+  "claim": "For the pinned ArkLib affine-space combination Affine.affineComb and direction combination Affine.linComb at ArkLib@08dd9464, with no extra hypotheses over any field, coordinate type, module alphabet and direction count: two seeds have the same affine combination iff their difference is a zero direction combination; the seed map is injective iff the direction words are linearly independent; its range is exactly the translate of the span of the direction words by the base word; and the zero seed maps to the base word.",
+  "novelty": "Affine.affineComb is the affine-space seed combination in the pinned ArkLib coding-theory preliminaries at ArkLib@08dd9464, the combination whose agreement behaviour the affine-space mutual correlated agreement layer consumes. Upstream states only the line restriction affineComb_line; it does not classify when two seeds collide, when the seed map is injective, or what its range is. This result closes that fiber frontier exactly, hypothesis-free over any module alphabet, including the zero-direction endpoint.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/Prelims.lean (Affine.affineComb, Affine.linComb, Affine.affineComb_line)",
+      "relationship": "Pinned definitions under study. Upstream gives the line restriction formula only; it does not state the seed-collision criterion, the injectivity criterion, or the range identification. This result adds exactly that frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited ledger (708 research submission slugs), bricks index (4010 bricks) and PR search 2026-12-21",
+      "relationship": "Bricks symbol search affineComb 0 and linComb 0; PR search affineComb and linComb returned 0 open and 0 closed PRs; semantic search 'affine combination' hits are Reed-Solomon seed-distribution results, not the generic seed fiber. The credited rs-affine-combiner-fixed-fiber slug is a Reed-Solomon combiner result, not this module-alphabet affineComb fiber."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib affineComb seed-fiber exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-21: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs mentioning affineComb or linComb; among 708 research submission slugs none contains lin-comb; bricks live index (4010 bricks) symbol search affineComb 0, linComb 0. Read the pinned ArkLib affineComb/linComb definitions, whose fiber, injectivity and range are unclassified upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-affine-comb-fiber-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-affine-comb-fiber-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 against ArkLib@08dd9464: compiles clean and the axiom check shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the pinned ArkLib affine-space combination as a heterologous family after four-gate collision checks, stated its exact fiber frontier over the pinned definitions with zero self-defined helpers in the statement, and proved it in Lean 4.36.0 including the zero-direction endpoint."
+  },
+  "limitations": "The result characterizes the affine combination seed map, its fibers and its range only; it does not prove any mutual correlated agreement error bound that consumes affine-space combinations."
+}
